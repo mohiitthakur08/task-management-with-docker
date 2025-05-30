@@ -1,0 +1,15 @@
+<h1>Task Details</h1>
+
+<div class="card mb-4" style="max-width: 600px;">
+  <div class="card-body">
+    <h5 class="card-title"><strong>Title:</strong> <%= @task.title %></h5>
+    <p class="card-text"><strong>Description:</strong> <%= @task.description %></p>
+    <p class="card-text"><strong>Assigned To:</strong> <%= @task.user.present? ? @task.user.email : "Unassigned" %></p>
+  </div>
+</div>
+
+<div>
+  <%= link_to "Edit", edit_task_path(@task), class: "btn btn-primary me-2" %>
+  <%= link_to "Back", tasks_path, class: "btn btn-secondary me-2" %>
+  <%= link_to "Delete", @task, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+</div>
